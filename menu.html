@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>施術一覧｜AYL CLINIC｜銀座の美容外科・美容皮膚科</title>
+<meta name="description" content="AYL CLINICの施術一覧。糸リフト・脂肪吸引・人中短縮・目元整形・鼻整形など、医学的根拠に基づく確かな美容医療をご提供します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  
+  :root {
+    --bg: #f7f5f8;
+    --bg-alt: #ece6ee;
+    --ink: #1f1825;
+    --ink-soft: #524559;
+    --ink-mute: #8d7f95;
+    --accent: #6b4d7a;
+    --accent-deep: #3d2849;
+    --gold: #a888b5;
+    --line: #ddd4e0;
+    --white: #ffffff;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Noto Serif JP', 'Shippori Mincho', serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.8;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* ========== Header ========== */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247, 245, 248, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    max-width: 1400px; margin: 0 auto;
+    padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400;
+    letter-spacing: 0.3em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo-sub {
+    display: block; font-family: 'Noto Serif JP', serif;
+    font-size: 11px; letter-spacing: 0.05em;
+    color: var(--ink-mute); margin-top: 4px;
+  }
+  
+  nav ul {
+    display: flex; list-style: none; gap: 22px; align-items: center;
+  }
+  nav a {
+    color: var(--ink); text-decoration: none;
+    font-size: 13px; letter-spacing: 0.1em;
+    transition: color 0.3s;
+    position: relative;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--accent); }
+  nav a.current { color: var(--accent); }
+  nav a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--accent);
+    transition: width 0.3s;
+  }
+  nav a:hover::after, nav a.current::after { width: 100%; }
+  
+  .reserve-btn {
+    background: var(--ink); color: var(--white);
+    padding: 12px 24px;
+    font-size: 12px; letter-spacing: 0.2em;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .reserve-btn:hover { background: var(--accent-deep); }
+  
+  .mobile-toggle { display: none; }
+  .mobile-menu { display: none; }
+  .mobile-overlay { display: none; }
+  
+  /* ========== Page Hero ========== */
+  .page-hero {
+    background: linear-gradient(135deg, #f7f5f8 0%, #e0d5e6 100%);
+    padding: 140px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute;
+    top: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(168,136,181,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .page-hero-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+  
+  .page-hero-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px; letter-spacing: 0.4em;
+    color: var(--accent); margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .page-hero h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500; letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+  .page-hero p {
+    font-size: 14px; line-height: 2;
+    color: var(--ink-soft);
+  }
+  .breadcrumb {
+    font-size: 12px; color: var(--ink-mute);
+    margin-top: 24px;
+    letter-spacing: 0.1em;
+  }
+  .breadcrumb a {
+    color: var(--ink-mute);
+    text-decoration: none;
+    margin: 0 8px;
+  }
+  .breadcrumb a:first-child { margin-left: 0; }
+  
+  /* ========== Treatments List ========== */
+  main {
+    padding: 80px 24px 100px;
+  }
+  .treatments-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .treatments-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  
+  .treatment-card {
+    background: var(--white);
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.4s ease;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+  }
+  .treatment-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(61,40,73,0.12);
+    border-color: var(--accent);
+  }
+  
+  .treatment-img {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: linear-gradient(135deg, #b8a0c4 0%, #4a3358 100%);
+  }
+  .treatment-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(31,24,37,0) 50%, rgba(31,24,37,0.5) 100%);
+    z-index: 1;
+  }
+  .treatment-img-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.35);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    z-index: 0;
+  }
+  .treatment-num {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: rgba(255,255,255,0.9);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    z-index: 2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .treatment-en {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    right: 20px;
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    z-index: 2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  
+  .treatment-body {
+    padding: 28px 24px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .treatment-jp {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+  .treatment-catch {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .treatment-menu {
+    background: var(--bg);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--accent);
+  }
+  .treatment-menu strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .treatment-arrow {
+    margin-top: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .treatment-card:hover .treatment-arrow {
+    color: var(--accent-deep);
+  }
+  
+  /* ========== CTA ========== */
+  .cta-bottom {
+    background: var(--ink);
+    color: var(--white);
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .cta-bottom h2 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 500;
+    margin-bottom: 16px;
+    letter-spacing: 0.08em;
+  }
+  .cta-bottom p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 36px;
+    line-height: 2;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .cta-buttons a {
+    flex: 1;
+    min-width: 160px;
+    padding: 16px 24px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    transition: all 0.3s;
+  }
+  .cta-buttons .web {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .cta-buttons .web:hover { background: var(--white); }
+  .cta-buttons .line {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--white);
+  }
+  .cta-buttons .line:hover {
+    background: var(--white);
+    color: var(--ink);
+  }
+  
+  /* ========== Footer ========== */
+  footer {
+    background: #14101a;
+    color: rgba(255,255,255,0.7);
+    padding: 60px 40px 40px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .footer-info {
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+  }
+  
+  /* ========== Floating Reserve ========== */
+  .floating-reserve {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 99;
+    display: none;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -10px 30px rgba(31,24,37,0.08);
+  }
+  .floating-reserve a {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+  }
+  .floating-reserve .web {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .floating-reserve .line {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  
+  /* ========== Responsive ========== */
+  @media (max-width: 1200px) {
+    .header-inner { padding: 18px 24px; }
+    nav ul { gap: 16px; }
+    nav a { font-size: 12px; letter-spacing: 0.08em; }
+    .treatments-list { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  }
+  
+  @media (max-width: 1024px) {
+    nav { display: none; }
+    .reserve-btn { display: none; }
+    .mobile-toggle {
+      display: flex; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 10px; z-index: 101;
+    }
+    .mobile-toggle span {
+      width: 24px; height: 1.5px;
+      background: var(--ink); transition: all 0.3s;
+    }
+    .mobile-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-toggle.active span:nth-child(2) { opacity: 0; }
+    .mobile-toggle.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    
+    .mobile-menu {
+      display: block;
+      position: fixed; top: 0; right: -100%;
+      width: 85%; max-width: 380px; height: 100vh;
+      background: var(--white);
+      box-shadow: -10px 0 40px rgba(31,24,37,0.1);
+      transition: right 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+      z-index: 100;
+      padding: 100px 40px 40px;
+      overflow-y: auto;
+    }
+    .mobile-menu.active { right: 0; }
+    .mobile-menu ul { list-style: none; }
+    .mobile-menu li { border-bottom: 1px solid var(--line); }
+    .mobile-menu a {
+      display: block; padding: 20px 0;
+      color: var(--ink); text-decoration: none;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 15px; letter-spacing: 0.1em;
+      position: relative;
+    }
+    .mobile-menu a.current { color: var(--accent); }
+    .mobile-menu a::after {
+      content: '→'; position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent); font-size: 14px;
+    }
+    .mobile-menu .menu-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 0.3em;
+      color: var(--accent); display: block; margin-bottom: 4px;
+    }
+    .mobile-menu-cta {
+      margin-top: 40px; padding-top: 32px;
+      border-top: 2px solid var(--ink);
+    }
+    .mobile-menu-cta a {
+      display: block; text-align: center;
+      padding: 18px; margin-bottom: 12px;
+      font-size: 13px; letter-spacing: 0.2em;
+      text-decoration: none;
+    }
+    .mobile-menu-cta a::after { display: none; }
+    .mobile-menu-cta .web { background: var(--ink); color: var(--white); }
+    .mobile-menu-cta .line {
+      background: transparent; color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+    
+    .mobile-overlay {
+      display: block;
+      position: fixed; inset: 0;
+      background: rgba(31,24,37,0.5);
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s; z-index: 99;
+    }
+    .mobile-overlay.active { opacity: 1; visibility: visible; }
+  }
+  
+  @media (max-width: 768px) {
+    .header-inner { padding: 14px 20px; }
+    .logo { font-size: 20px; letter-spacing: 0.2em; }
+    .logo-sub { font-size: 10px; }
+    
+    .page-hero { padding: 100px 20px 50px; }
+    .page-hero h1 { font-size: 28px; }
+    .page-hero p { font-size: 13px; }
+    
+    main { padding: 50px 16px 60px; }
+    .treatments-list {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .treatment-card { display: flex; flex-direction: row; }
+    .treatment-img {
+      flex: 0 0 130px;
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+    .treatment-num {
+      top: 12px; left: 12px;
+      font-size: 13px;
+    }
+    .treatment-en {
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+    .treatment-body {
+      flex: 1;
+      padding: 18px 18px 18px;
+    }
+    .treatment-jp {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .treatment-catch {
+      font-size: 12px;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+    .treatment-menu {
+      display: none;
+    }
+    .treatment-arrow {
+      font-size: 11px;
+      padding-top: 12px;
+    }
+    
+    .cta-bottom { padding: 60px 20px; }
+    .cta-bottom h2 { font-size: 20px; }
+    .cta-buttons {
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cta-buttons a { width: 100%; min-width: auto; }
+    
+    .floating-reserve { display: flex; }
+    body { padding-bottom: 60px; }
+    
+    footer { padding: 40px 20px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      AYL CLINIC
+      <span class="logo-sub">銀座の美容外科・美容皮膚科</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="menu.html" class="current">施術一覧</a></li>
+        <li><a href="price.html">料金案内</a></li>
+        <li><a href="doctor.html">院長紹介</a></li>
+        <li><a href="clinic.html">クリニック案内</a></li>
+        <li><a href="index.html#cases">施術例</a></li>
+        <li><a href="index.html#faq">よくあるご質問</a></li>
+        <li><a href="clinic.html#access">アクセス</a></li>
+      </ul>
+    </nav>
+    <a href="#" class="reserve-btn">RESERVE →</a>
+    <button class="mobile-toggle" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-overlay"></div>
+<aside class="mobile-menu">
+  <ul>
+    <li><a href="menu.html" class="current"><span class="menu-en">TREATMENT</span>施術一覧</a></li>
+    <li><a href="price.html"><span class="menu-en">PRICE</span>料金案内</a></li>
+    <li><a href="doctor.html"><span class="menu-en">DIRECTOR</span>院長紹介</a></li>
+    <li><a href="clinic.html"><span class="menu-en">CLINIC</span>クリニック案内</a></li>
+    <li><a href="index.html#cases"><span class="menu-en">CASE STUDIES</span>施術例</a></li>
+    <li><a href="index.html#faq"><span class="menu-en">FAQ</span>よくあるご質問</a></li>
+    <li><a href="clinic.html#access"><span class="menu-en">ACCESS</span>アクセス</a></li>
+  </ul>
+  <div class="mobile-menu-cta">
+    <a href="#" class="web">初診の方 WEB予約</a>
+    <a href="#" class="line">再来院の方 LINE予約</a>
+  </div>
+</aside>
+
+<!-- ========== PAGE HERO ========== -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-en">TREATMENT</div>
+    <h1>施術一覧</h1>
+    <p>
+      医学的根拠に基づいた効果の確かな施術のみをご提供しています。<br>
+      ご自身のお悩みに合った最適な施術をお選びください。
+    </p>
+    <div class="breadcrumb">
+      <a href="index.html">TOP</a> › <a href="menu.html">施術一覧</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TREATMENTS LIST ========== -->
+<main>
+  <div class="treatments-container">
+    <div class="treatments-list">
+      
+      <a href="treatments/thread-lift.html" class="treatment-card">
+        <div class="treatment-img">
+          <div class="treatment-img-placeholder">IMAGE</div>
+          <div class="treatment-num">01</div>
+          <div class="treatment-en">Thread Lift</div>
+        </div>
+        <div class="treatment-body">
+          <h2 class="treatment-jp">糸リフト・ショッピングリフト</h2>
+          <p class="treatment-catch">「切らずに」たるみを引き上げ、理想のVラインへ。</p>
+          <div class="treatment-menu">
+            <strong>MAIN MENU</strong>
+            AYLオーダーメイド（入れ放題）・AYLオーダーメイド（シンプルプラン）・ショッピングリフト など
+          </div>
+          <div class="treatment-arrow">VIEW MORE →</div>
+        </div>
+      </a>
+      
+      <a href="treatments/philtrum.html" class="treatment-card">
+        <div class="treatment-img">
+          <div class="treatment-img-placeholder">IMAGE</div>
+          <div class="treatment-num">02</div>
+          <div class="treatment-en">Philtrum & Lip</div>
+        </div>
+        <div class="treatment-body">
+          <h2 class="treatment-jp">人中短縮・唇整形</h2>
+          <p class="treatment-catch">数ミリの調整で、顔全体のバランスを整える。</p>
+          <div class="treatment-menu">
+            <strong>MAIN MENU</strong>
+            人中短縮・口唇縮小・口角挙上・M字リップ・唇ヒアルロン酸 など
+          </div>
+          <div class="treatment-arrow">VIEW MORE →</div>
+        </div>
+      </a>
+      
+      <a href="treatments/fat-suction.html" class="treatment-card">
+        <div class="treatment-img">
+          <div class="treatment-img-placeholder">IMAGE</div>
+          <div class="treatment-num">03</div>
+          <div class="treatment-en">Fat Suction</div>
+        </div>
+        <div class="treatment-body">
+          <h2 class="treatment-jp">お顔の脂肪吸引</h2>
+          <p class="treatment-catch">必要な脂肪は残し、不要な脂肪だけを除去。</p>
+          <div class="treatment-menu">
+            <strong>MAIN MENU</strong>
+            ジョールファット・フェイスラインファット・メーラーファット・顎下脂肪吸引 など
+          </div>
+          <div class="treatment-arrow">VIEW MORE →</div>
+        </div>
+      </a>
+      
+      <a href="treatments/incision-lift.html" class="treatment-card">
+        <div class="treatment-img">
+          <div class="treatment-img-placeholder">IMAGE</div>
+          <div class="treatment-num">04</div>
+          <div class="treatment-en">Incision Lift</div>
+        </div>
+        <div class="treatment-body">
+          <h2 class="treatment-jp">切開リフト</h2>
+          <p class="treatment-catch">たるみの根本原因である「皮膚余り」を除去する。</p>
+          <div class="treatment-menu">
+            <strong>MAIN MENU</strong>
+            フェイスリフト・フェイスネックリフト・ネックリフト・ミッドフェイスリフト など
+          </div>
+          <div class="treatment-arrow">VIEW MORE →</div>
+        </div>
+      </a>
+      
+      <a href="treatments/eye.html" class="treatment-card">
+        <div class="treatment-img">
+          <div class="treatment-img-placeholder">IMAGE</div>
+          <div class="treatment-num">05</div>
+          <div class="treatment-en">Eye Surgery</div>
+        </div>
+        <div class="treatment-body">
+          <h2 class="treatment-jp">目元整形</h2>
+          <p class="treatment-catch">その人の「らしさ」を活かす、自然な目元へ。</p>
+          <div class="treatment-menu">
+            <strong>MAIN MENU</strong>
+            埋没法・二重全切開・眼瞼下垂・目頭切開・眉下切開・くま取り・ハムラ法 など
+          </div>
+          <div class="treatment-arrow">VIEW MORE →</div>
+        </div>
+      </a>
+      
+      <a href="treatments/fat-injection.html" class="treatment-card">
+        <div class="treatment-img">
+          <div class="treatment-img-placeholder">IMAGE</div>
+          <div class="treatment-num">06</div>
+          <div class="treatment-en">Fat Injection</div>
+        </div>
+        <div class="treatment-body">
+          <h2 class="treatment-jp">お顔の脂肪注入</h2>
+          <p class="treatment-catch">自身の組織で、自然な丸みと若々しさを。</p>
+          <div class="treatment-menu">
+            <strong>MAIN MENU</strong>
+            CRF（コンデンスリッチファット）注入・CRF入れ放題・ナノファット注入
+          </div>
+          <div class="treatment-arrow">VIEW MORE →</div>
+        </div>
+      </a>
+      
+      <a href="treatments/nose.html" class="treatment-card">
+        <div class="treatment-img">
+          <div class="treatment-img-placeholder">IMAGE</div>
+          <div class="treatment-num">07</div>
+          <div class="treatment-en">Rhinoplasty</div>
+        </div>
+        <div class="treatment-body">
+          <h2 class="treatment-jp">鼻整形</h2>
+          <p class="treatment-catch">糸による切らない施術からご要望に合わせた鼻の形成を行います。</p>
+          <div class="treatment-menu">
+            <strong>MAIN MENU</strong>
+            鼻尖形成・隆鼻術（シリコンプロテーゼ）・鼻翼縮小・鼻孔縁形成 など
+          </div>
+          <div class="treatment-arrow">VIEW MORE →</div>
+        </div>
+      </a>
+      
+      <a href="treatments/gynecology.html" class="treatment-card">
+        <div class="treatment-img">
+          <div class="treatment-img-placeholder">IMAGE</div>
+          <div class="treatment-num">08</div>
+          <div class="treatment-en">Gynecology</div>
+        </div>
+        <div class="treatment-body">
+          <h2 class="treatment-jp">婦人科形成</h2>
+          <p class="treatment-catch">デリケートゾーンのお悩みを確かな技術で解決します。</p>
+          <div class="treatment-menu">
+            <strong>MAIN MENU</strong>
+            小陰唇縮小・副皮切除・大陰唇縮小・陰核包茎術・名器形成・膣縮小 など
+          </div>
+          <div class="treatment-arrow">VIEW MORE →</div>
+        </div>
+      </a>
+      
+      <a href="treatments/injection.html" class="treatment-card">
+        <div class="treatment-img">
+          <div class="treatment-img-placeholder">IMAGE</div>
+          <div class="treatment-num">09</div>
+          <div class="treatment-en">Injection & Skin Care</div>
+        </div>
+        <div class="treatment-body">
+          <h2 class="treatment-jp">注入・美肌・肌育治療</h2>
+          <p class="treatment-catch">肌本来の力を引き出し、内側から発光する美しさへ。</p>
+          <div class="treatment-menu">
+            <strong>MAIN MENU</strong>
+            ボツリヌス製剤・ヒアルロン酸・肌育製剤（プルデン・ジャルプロ・PRP）など
+          </div>
+          <div class="treatment-arrow">VIEW MORE →</div>
+        </div>
+      </a>
+      
+    </div>
+  </div>
+</main>
+
+<!-- ========== CTA ========== -->
+<section class="cta-bottom">
+  <h2>ご予約・ご相談</h2>
+  <p>
+    気になる施術がございましたら、まずはお気軽にカウンセリングをご予約ください。<br>
+    院長が直接、丁寧にご相談を承ります。
+  </p>
+  <div class="cta-buttons">
+    <a href="#" class="web">初診の方 WEB予約 →</a>
+    <a href="#" class="line">再来院の方 LINE予約 →</a>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">AYL CLINIC</div>
+    <div class="footer-info">
+      東京銀座の美容外科・美容皮膚科<br>
+      〒104-0061 東京都中央区銀座7-11-14 GINZAカムイビル6階<br>
+      診療時間：10:00〜19:00（不定休）
+    </div>
+    <div class="footer-bottom">
+      © 2026 AYL CLINIC All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<div class="floating-reserve">
+  <a href="#" class="web">WEB予約</a>
+  <a href="#" class="line">LINE予約</a>
+</div>
+
+<script>
+  const toggle = document.querySelector('.mobile-toggle');
+  const menu = document.querySelector('.mobile-menu');
+  const overlay = document.querySelector('.mobile-overlay');
+  
+  function toggleMenu() {
+    toggle.classList.toggle('active');
+    menu.classList.toggle('active');
+    overlay.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+  }
+  
+  toggle.addEventListener('click', toggleMenu);
+  overlay.addEventListener('click', toggleMenu);
+  
+  document.querySelectorAll('.mobile-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      toggle.classList.remove('active');
+      menu.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+
+</body>
+</html>
